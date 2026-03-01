@@ -31,47 +31,7 @@ const Home = () => {
                     </Link>
                 </div>
             </section>
-            {/* QUICK ACCESS */}
-            {/* QUICK ACCESS */}
-            <section className="quick-section">
-                <h2 className="section-title">Quick Access</h2>
 
-                <div className="quick-grid">
-
-                    <div className="quick-card">
-                        <div className="icon-box">
-                            📅
-                        </div>
-                        <h3>Events</h3>
-                        <p>Browse upcoming campus events</p>
-                    </div>
-
-                    <div className="quick-card">
-                        <div className="icon-box">
-                            👥
-                        </div>
-                        <h3>Clubs</h3>
-                        <p>Join student organizations</p>
-                    </div>
-
-                    <div className="quick-card">
-                        <div className="icon-box">
-                            📘
-                        </div>
-                        <h3>Resources</h3>
-                        <p>Access academic resources</p>
-                    </div>
-
-                    <div className="quick-card">
-                        <div className="icon-box">
-                            📰
-                        </div>
-                        <h3>News</h3>
-                        <p>Stay updated with campus news</p>
-                    </div>
-
-                </div>
-            </section>
             {/* UPCOMING EVENTS */}
             {/* UPCOMING EVENTS */}
             <section className="section">
@@ -157,35 +117,7 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* LATEST NEWS */}
-            <section className="section">
-                <div className="section-header">
-                    <h2>Latest News</h2>
-                    <span className="view-all">View All →</span>
-                </div>
-            </section>
-            {/* LATEST NEWS CARDS */}
-            <section className="section news-section">
-                <div className="grid-2">
-                    <div className="news-card">
-                        <span className="badge green">Campus Update</span>
-                        <h3>New Library Hours Extended</h3>
-                        <p>
-                            The campus library will now be open 24/7 during finals week to support student success.
-                        </p>
-                        <span className="time">2 days ago</span>
-                    </div>
 
-                    <div className="news-card">
-                        <span className="badge orange">Achievement</span>
-                        <h3>Students Win National Competition</h3>
-                        <p>
-                            Our engineering team placed first in the national robotics competition last weekend.
-                        </p>
-                        <span className="time">5 days ago</span>
-                    </div>
-                </div>
-            </section>
 
             {/* FOOTER */}
             <footer className="footer">

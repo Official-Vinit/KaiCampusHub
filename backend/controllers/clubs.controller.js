@@ -1,5 +1,16 @@
 import Club from '../models/clubs.model.js';
 
+// GET /api/clubs/all
+// "One Touch" — fetch every club with no filters
+export const getAllClubs = async (req, res) => {
+    try {
+        const clubs = await Club.find().sort({ createdAt: -1 });
+        res.status(200).json(clubs);
+    } catch (error) {
+        res.status(500).json({ message: "Server error fetching all clubs", error: error.message });
+    }
+};
+
 // GET /api/clubs
 // Fetch all clubs (includes logic for the Search Bar and Category Dropdown)
 export const getClubs = async (req, res) => {
@@ -14,7 +25,7 @@ export const getClubs = async (req, res) => {
 
         // Handle the "All Categories" dropdown filter
         if (category && category !== 'All Categories') {
-            query.tags = { $regex: category, $options: 'i' }; 
+            query.tags = { $regex: category, $options: 'i' };
         }
 
         const clubs = await Club.find(query).sort({ createdAt: -1 });
@@ -56,12 +67,12 @@ export const getClubStats = async (req, res) => {
 export const joinClub = async (req, res) => {
     try {
         const { clubId } = req.params;
-        
+
         // Find the club and increment the memberCount by 1
         const club = await Club.findByIdAndUpdate(
             clubId,
             { $inc: { memberCount: 1 } },
-            { new: true } 
+            { new: true }
         );
 
         if (!club) {
@@ -79,7 +90,7 @@ export const joinClub = async (req, res) => {
 export const createClub = async (req, res) => {
     try {
         const { name, motto, contact, tags } = req.body;
-        
+
         const newClub = new Club({
             name,
             motto,

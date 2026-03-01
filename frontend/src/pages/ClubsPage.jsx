@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import { X, MessageCircle, Send, Users, Mail, Calendar } from "lucide-react";
 import "./ClubsPage.css";
 
 const clubsData = [
@@ -11,6 +12,8 @@ const clubsData = [
             "Sharpen your argumentation skills and compete in tournaments.",
         meets: "Mondays",
         email: "debate@campus.edu",
+        whatsappLink: "https://chat.whatsapp.com/debate-team-invite",
+        telegramLink: "https://t.me/debate_team_campus",
     },
     {
         id: 2,
@@ -21,6 +24,8 @@ const clubsData = [
             "Promote sustainability and organize environmental initiatives.",
         meets: "Fridays",
         email: "green.campus@campus.edu",
+        whatsappLink: "https://chat.whatsapp.com/env-action-invite",
+        telegramLink: "https://t.me/env_action_campus",
     },
     {
         id: 3,
@@ -31,6 +36,8 @@ const clubsData = [
             "Explore various dance styles and perform in campus shows.",
         meets: "Tuesdays & Thursdays",
         email: "dance@campus.edu",
+        whatsappLink: "https://chat.whatsapp.com/dance-collective-invite",
+        telegramLink: "https://t.me/dance_collective_campus",
     },
     {
         id: 4,
@@ -41,6 +48,8 @@ const clubsData = [
             "Connect with entrepreneurs and develop your startup ideas.",
         meets: "Wednesdays",
         email: "entrepreneurs@campus.edu",
+        whatsappLink: "https://chat.whatsapp.com/entrepreneurs-invite",
+        telegramLink: "https://t.me/entrepreneurs_campus",
     },
     {
         id: 5,
@@ -51,6 +60,8 @@ const clubsData = [
             "Make a difference through community service projects.",
         meets: "Saturdays",
         email: "volunteer@campus.edu",
+        whatsappLink: "https://chat.whatsapp.com/volunteer-corps-invite",
+        telegramLink: "https://t.me/volunteer_corps_campus",
     },
     {
         id: 6,
@@ -61,6 +72,8 @@ const clubsData = [
             "Celebrate diversity and support international students.",
         meets: "Fridays",
         email: "isa@campus.edu",
+        whatsappLink: "https://chat.whatsapp.com/isa-invite",
+        telegramLink: "https://t.me/isa_campus",
     },
 ];
 
@@ -76,6 +89,7 @@ const categories = [
 const ClubsPage = () => {
     const [search, setSearch] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("All");
+    const [selectedClub, setSelectedClub] = useState(null);
 
     const filteredClubs = useMemo(() => {
         return clubsData.filter((club) => {
@@ -91,13 +105,22 @@ const ClubsPage = () => {
         });
     }, [search, selectedCategory]);
 
-    // ✅ Stats Calculation (Dynamic)
+    // Stats
     const totalClubs = clubsData.length;
     const totalMembers = clubsData.reduce(
         (sum, club) => sum + club.members,
         0
     );
     const totalCategories = [...new Set(clubsData.map(c => c.category))].length;
+
+    // Open / close popup
+    const handleJoinClick = (club) => {
+        setSelectedClub(club);
+    };
+
+    const closePopup = () => {
+        setSelectedClub(null);
+    };
 
     return (
         <div className="clubs-container">
@@ -108,7 +131,7 @@ const ClubsPage = () => {
                 <p>Find your community and get involved on campus</p>
             </div>
 
-            {/* 🔥 Stats Section */}
+            {/* Stats Section */}
             <div className="stats-grid">
                 <div className="stat-card">
                     <p>Total Clubs</p>
@@ -128,8 +151,6 @@ const ClubsPage = () => {
 
             {/* Search & Filter */}
             <div className="filter-wrapper">
-
-                {/* Search Box */}
                 <div className="search-box">
                     <span className="search-icon">🔍</span>
                     <input
@@ -139,7 +160,6 @@ const ClubsPage = () => {
                     />
                 </div>
 
-                {/* Category Filter */}
                 <div className="category-filter">
                     <span className="filter-icon">🔽</span>
                     <select
@@ -151,7 +171,6 @@ const ClubsPage = () => {
                         ))}
                     </select>
                 </div>
-
             </div>
 
             {/* Clubs Grid */}
@@ -167,7 +186,6 @@ const ClubsPage = () => {
                         </div>
 
                         <h3>{club.name}</h3>
-
                         <p>{club.description}</p>
 
                         <div className="club-info">
@@ -175,10 +193,82 @@ const ClubsPage = () => {
                             <p>✉ {club.email}</p>
                         </div>
 
-                        <button className="join-btn">Join Club</button>
+                        <button
+                            className="join-btn"
+                            onClick={() => handleJoinClick(club)}
+                        >
+                            Join Club
+                        </button>
                     </div>
                 ))}
             </div>
+
+            {/* ========== JOIN POPUP MODAL ========== */}
+            {selectedClub && (
+                <div className="modal-overlay" onClick={closePopup}>
+                    <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+
+                        {/* Close button */}
+                        <button className="modal-close" onClick={closePopup}>
+                            <X size={20} />
+                        </button>
+
+                        {/* Header */}
+                        <div className="modal-header">
+                            <div className="modal-icon-wrapper">
+                                <Users size={28} />
+                            </div>
+                            <h2>Join {selectedClub.name}</h2>
+                            <p>Connect with the community through our group channels</p>
+                        </div>
+
+                        {/* Links */}
+                        <div className="modal-links">
+                            {selectedClub.whatsappLink && (
+                                <a
+                                    href={selectedClub.whatsappLink}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group-link whatsapp"
+                                >
+                                    <div className="link-icon whatsapp-icon">
+                                        <MessageCircle size={24} />
+                                    </div>
+                                    <div className="link-text">
+                                        <span className="link-title">WhatsApp Group</span>
+                                        <span className="link-sub">Tap to join the WhatsApp community</span>
+                                    </div>
+                                    <span className="link-arrow">→</span>
+                                </a>
+                            )}
+
+                            {selectedClub.telegramLink && (
+                                <a
+                                    href={selectedClub.telegramLink}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group-link telegram"
+                                >
+                                    <div className="link-icon telegram-icon">
+                                        <Send size={24} />
+                                    </div>
+                                    <div className="link-text">
+                                        <span className="link-title">Telegram Group</span>
+                                        <span className="link-sub">Tap to join the Telegram channel</span>
+                                    </div>
+                                    <span className="link-arrow">→</span>
+                                </a>
+                            )}
+                        </div>
+
+                        {/* Club info recap */}
+                        <div className="modal-meta">
+                            <span><Calendar size={14} /> Meets: {selectedClub.meets}</span>
+                            <span><Mail size={14} /> {selectedClub.email}</span>
+                        </div>
+                    </div>
+                </div>
+            )}
 
         </div>
     );

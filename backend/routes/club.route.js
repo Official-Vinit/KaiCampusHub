@@ -1,8 +1,10 @@
 import express from 'express';
-import {getClubs, getClubStats, joinClub,createClub} from '../controllers/clubs.controller.js';
+import { getAllClubs, getClubs, getClubStats, joinClub, createClub } from '../controllers/clubs.controller.js';
 
 const router = express.Router();
 
+// GET /api/clubs/all - "One Touch" button: fetch every club, no filters
+router.get('/all', getAllClubs);
 // GET /api/clubs - Fetch all clubs (includes logic for the Search Bar and Category Dropdown)
 router.get('/', getClubs);
 // GET /api/clubs/stats - Fetch data for the top widgets (Total Clubs, Total Members, Categories)

@@ -18,7 +18,7 @@ const clubSchema = new mongoose.Schema({
     },
     tags: [{
         type: String,
-        enum: ['Academic','Arts','Business','Cultural','Health','Leadership Service'],
+        enum: ['Academic', 'Arts', 'Business', 'Cultural', 'Health', 'Leadership Service'],
         trim: true
     }],
     events: [{
@@ -28,6 +28,16 @@ const clubSchema = new mongoose.Schema({
     memberCount: {
         type: Number,
         default: 0
+    },
+    whatsappLink: {
+        type: String,
+        trim: true,
+        default: ''
+    },
+    telegramLink: {
+        type: String,
+        trim: true,
+        default: ''
     },
     createdAt: {
         type: Date,
