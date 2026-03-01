@@ -39,6 +39,11 @@ const clubSchema = new mongoose.Schema({
         trim: true,
         default: ''
     },
+    priority: {
+        type: String,
+        enum: ['High', 'Medium', 'Low'],
+        default: 'Medium'
+    },
     createdAt: {
         type: Date,
         default: Date.now

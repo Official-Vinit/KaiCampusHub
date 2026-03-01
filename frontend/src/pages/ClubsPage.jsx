@@ -8,73 +8,133 @@ const clubsData = [
         name: "Debate Team",
         category: "Academic",
         members: 78,
-        description:
-            "Sharpen your argumentation skills and compete in tournaments.",
-        meets: "Mondays",
+        description: "Sharpen your argumentation skills and compete in tournaments.",
+        meets: "Mondays 6:00 PM - Room 204",
         email: "debate@campus.edu",
-        whatsappLink: "https://chat.whatsapp.com/debate-team-invite",
-        telegramLink: "https://t.me/debate_team_campus",
+        whatsappLink: "https://chat.whatsapp.com/E9ye3swVBEU3VKxKJOFtFw",
+        telegramLink: "https://t.me/oasisinfobyte"
     },
     {
         id: 2,
-        name: "Environmental Action Group",
-        category: "Service",
-        members: 203,
-        description:
-            "Promote sustainability and organize environmental initiatives.",
-        meets: "Fridays",
-        email: "green.campus@campus.edu",
-        whatsappLink: "https://chat.whatsapp.com/env-action-invite",
-        telegramLink: "https://t.me/env_action_campus",
+        name: "Campus Orchestra",
+        category: "Arts",
+        members: 42,
+        description: "Perform classical and contemporary works; open rehearsals for new members.",
+        meets: "Tuesdays 7:00 PM - Music Hall",
+        email: "orchestra@campus.edu",
+        whatsappLink: "https://chat.whatsapp.com/orchestra_join",
+        telegramLink: "https://t.me/oasisinfobyte"
     },
     {
         id: 3,
-        name: "Dance Collective",
-        category: "Arts",
-        members: 167,
-        description:
-            "Explore various dance styles and perform in campus shows.",
-        meets: "Tuesdays & Thursdays",
-        email: "dance@campus.edu",
-        whatsappLink: "https://chat.whatsapp.com/dance-collective-invite",
-        telegramLink: "https://t.me/dance_collective_campus",
+        name: "Entrepreneurship Society",
+        category: "Business",
+        members: 120,
+        description: "Workshops, pitch nights, and startup mentorship for student entrepreneurs.",
+        meets: "Wednesdays 5:30 PM - Innovation Lab",
+        email: "entrepreneurship@campus.edu",
+        whatsappLink: "https://chat.whatsapp.com/entrepreneurs",
+        telegramLink: "https://t.me/oasisinfobyte"
     },
     {
         id: 4,
-        name: "Entrepreneurship Society",
-        category: "Business",
-        members: 134,
-        description:
-            "Connect with entrepreneurs and develop your startup ideas.",
-        meets: "Wednesdays",
-        email: "entrepreneurs@campus.edu",
-        whatsappLink: "https://chat.whatsapp.com/entrepreneurs-invite",
-        telegramLink: "https://t.me/entrepreneurs_campus",
+        name: "Cultural Exchange Forum",
+        category: "Cultural",
+        members: 95,
+        description: "Celebrate world cultures via events, food nights, and language tandems.",
+        meets: "Fridays 6:00 PM - Cultural Center",
+        email: "culture@campus.edu",
+        whatsappLink: "https://chat.whatsapp.com/cultural_forum",
+        telegramLink: "https://t.me/oasisinfobyte"
     },
     {
         id: 5,
-        name: "Volunteer Corps",
-        category: "Service",
-        members: 312,
-        description:
-            "Make a difference through community service projects.",
-        meets: "Saturdays",
-        email: "volunteer@campus.edu",
-        whatsappLink: "https://chat.whatsapp.com/volunteer-corps-invite",
-        telegramLink: "https://t.me/volunteer_corps_campus",
+        name: "Health & Wellness Collective",
+        category: "Health",
+        members: 60,
+        description: "Promote mental and physical wellbeing through workshops and group activities.",
+        meets: "Thursdays 4:30 PM - Wellness Studio",
+        email: "wellness@campus.edu",
+        whatsappLink: "https://chat.whatsapp.com/wellness_group",
+        telegramLink: "https://t.me/oasisinfobyte"
     },
     {
         id: 6,
-        name: "International Students Association",
-        category: "Cultural",
-        members: 198,
-        description:
-            "Celebrate diversity and support international students.",
-        meets: "Fridays",
-        email: "isa@campus.edu",
-        whatsappLink: "https://chat.whatsapp.com/isa-invite",
-        telegramLink: "https://t.me/isa_campus",
+        name: "Community Service League",
+        category: "Leadership Service",
+        members: 150,
+        description: "Organize volunteer drives, tutoring programs, and community outreach.",
+        meets: "Saturdays 10:00 AM - Community Hub",
+        email: "service@campus.edu",
+        whatsappLink: "https://chat.whatsapp.com/service_league",
+        telegramLink: "https://t.me/oasisinfobyte"
     },
+    {
+        id: 7,
+        name: "Photography Collective",
+        category: "Arts",
+        members: 34,
+        description: "Photo walks, editing workshops, and gallery nights for photographers of all levels.",
+        meets: "Wednesdays 7:30 PM - Photo Lab",
+        email: "photo@campus.edu",
+        whatsappLink: "https://chat.whatsapp.com/photo_collective",
+        telegramLink: "https://t.me/oasisinfobyte"
+    },
+    {
+        id: 8,
+        name: "Finance & Investment Club",
+        category: "Business",
+        members: 88,
+        description: "Learn investing basics, run mock portfolios, and hear industry guest speakers.",
+        meets: "Mondays 5:00 PM - Business Building 101",
+        email: "finance@campus.edu",
+        whatsappLink: "https://chat.whatsapp.com/finance_club",
+        telegramLink: "https://t.me/oasisinfobyte"
+    },
+    {
+        id: 9,
+        name: "Sustainability Action Group",
+        category: "Leadership Service",
+        members: 70,
+        description: "Campus sustainability projects, recycling drives, and environmental campaigns.",
+        meets: "Tuesdays 6:00 PM - Green Center",
+        email: "sustainability@campus.edu",
+        whatsappLink: "https://chat.whatsapp.com/sustainability_ag",
+        telegramLink: "https://t.me/oasisinfobyte"
+    },
+    {
+        id: 10,
+        name: "Theatre Ensemble",
+        category: "Arts",
+        members: 55,
+        description: "Produce plays and improv nights; open auditions each semester.",
+        meets: "Fridays 7:00 PM - Black Box Theater",
+        email: "theatre@campus.edu",
+        whatsappLink: "https://chat.whatsapp.com/theatre_ensemble",
+        telegramLink: "https://t.me/oasisinfobyte"
+    },
+    {
+        id: 11,
+        name: "STEM Mentors Network",
+        category: "Academic",
+        members: 130,
+        description: "Peer mentoring, tutoring sessions, and hands-on STEM workshops for students.",
+        meets: "Thursdays 6:00 PM - Science Hall 3",
+        email: "stemmentors@campus.edu",
+        whatsappLink: "https://chat.whatsapp.com/stem_mentors",
+        telegramLink: "https://t.me/oasisinfobyte"
+    },
+    {
+        id: 12,
+        name: "Public Health Initiative",
+        category: "Health",
+        members: 48,
+        description: "Health education campaigns, free screenings, and partnerships with local clinics.",
+        meets: "Sundays 11:00 AM - Health Center",
+        email: "publichealth@campus.edu",
+        whatsappLink: "https://chat.whatsapp.com/public_health_initiative",
+        telegramLink: "https://t.me/oasisinfobyte"
+    }
 ];
 
 const categories = [
@@ -131,7 +191,7 @@ const ClubsPage = () => {
                 <p>Find your community and get involved on campus</p>
             </div>
 
-            {/* Stats Section */}
+            {/* Stats Section
             <div className="stats-grid">
                 <div className="stat-card">
                     <p>Total Clubs</p>
@@ -147,7 +207,7 @@ const ClubsPage = () => {
                     <p>Categories</p>
                     <h2>{stats.totalCategories}</h2>
                 </div>
-            </div>
+            </div> */}
 
             {/* Search & Filter */}
             <div className="filter-wrapper">
