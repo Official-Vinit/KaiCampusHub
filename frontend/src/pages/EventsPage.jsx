@@ -20,6 +20,37 @@ const EventsPage = () => {
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [eventsData, setEventsData] = useState([]);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [currentUser, setCurrentUser] = useState(null);
+
+    // Decode token to get current user ID for referral links
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        if (token) {
+            try {
+                const payload = token.split(".")[1];
+                setCurrentUser(JSON.parse(atob(payload)));
+            } catch (e) { }
+        }
+    }, []);
+
+    // Handle Referral auto-registration
+    useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        const action = params.get('action');
+        const refEventId = params.get('eventId');
+        const referrerId = params.get('ref');
+
+        if (action === 'register' && refEventId && referrerId) {
+            // Clean up URL
+            window.history.replaceState({}, document.title, window.location.pathname);
+
+            setTimeout(() => {
+                if (window.confirm("You have been invited to join an event! Click OK to register or login first if you haven't already.")) {
+                    handleRegister(refEventId, referrerId);
+                }
+            }, 500);
+        }
+    }, []);
 
     useEffect(() => {
         const fetchEvents = async () => {
@@ -50,7 +81,7 @@ const EventsPage = () => {
         fetchEvents();
     }, []);
 
-    const handleRegister = async (eventId) => {
+    const handleRegister = async (eventId, referrerId = null) => {
         const token = localStorage.getItem("token");
         if (!token) {
             alert("Please login to register for an event.");
@@ -62,8 +93,10 @@ const EventsPage = () => {
             const res = await fetch(`http://localhost:5000/api/events/${eventId}/register`, {
                 method: "PUT",
                 headers: {
-                    "Authorization": `Bearer ${token}`
-                }
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ referrerId })
             });
 
             if (res.ok) {
@@ -200,7 +233,12 @@ const EventsPage = () => {
 
             <div className="events-grid">
                 {filteredEvents.map((event) => (
-                    <EventCard key={event.id} event={event} onRegister={handleRegister} />
+                    <EventCard
+                        key={event.id}
+                        event={event}
+                        onRegister={handleRegister}
+                        currentUser={currentUser}
+                    />
                 ))}
             </div>
 

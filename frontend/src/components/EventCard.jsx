@@ -5,7 +5,7 @@ import { Calendar, Clock, MapPin, Users, Flame, Info } from 'lucide-react';
 import './EventCard.css';
 import { useNavigate } from "react-router-dom";
 
-const EventCard = ({ event, onRegister }) => {
+const EventCard = ({ event, onRegister, currentUser }) => {
     const navigate = useNavigate();
     return (
         <div className="event-card">
@@ -47,18 +47,51 @@ const EventCard = ({ event, onRegister }) => {
             )}
 
             {/* route to registration page or call API directly */}
-            <button
-                className="event-register-btn"
-                onClick={() => {
-                    if (onRegister) {
-                        onRegister(event.id);
-                    } else {
-                        navigate("/register", { state: { eventName: event.title } });
-                    }
-                }}
-            >
-                Register →
-            </button>
+            <div style={{ display: 'flex', gap: '0.5rem', marginTop: '18px' }}>
+                <button
+                    className="event-register-btn"
+                    style={{ flex: 1, marginTop: 0 }}
+                    onClick={() => {
+                        if (onRegister) {
+                            onRegister(event.id);
+                        } else {
+                            navigate("/register", { state: { eventName: event.title } });
+                        }
+                    }}
+                >
+                    Register →
+                </button>
+                <button
+                    className="share-btn"
+                    title="Copy Referral Link"
+                    style={{
+                        padding: '10px 14px',
+                        background: '#f1f5f9',
+                        color: '#334155',
+                        border: '1px solid #cbd5e1',
+                        borderRadius: '10px',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontWeight: 500,
+                        transition: 'all 0.2s'
+                    }}
+                    onMouseOver={(e) => { e.currentTarget.style.background = '#e2e8f0'; }}
+                    onMouseOut={(e) => { e.currentTarget.style.background = '#f1f5f9'; }}
+                    onClick={() => {
+                        if (!currentUser || !currentUser.id) {
+                            alert("Please log in to generate a referral link.");
+                            return;
+                        }
+                        const link = `${window.location.origin}/events?action=register&eventId=${event.id}&ref=${currentUser.id}`;
+                        navigator.clipboard.writeText(link);
+                        alert("Referral link copied to clipboard! Share it with your friends.");
+                    }}
+                >
+                    🔗 Share
+                </button>
+            </div>
         </div>
     );
 };

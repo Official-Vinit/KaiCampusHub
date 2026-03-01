@@ -1,4 +1,5 @@
 import Event from '../models/events.model.js';
+import User from '../models/user.model.js';
 
 // GET /api/events
 // Fetch all events (includes logic for the Search Bar and Category Dropdown)
@@ -81,6 +82,7 @@ export const getEvents = async (req, res) => {
 export const registerForEvent = async (req, res) => {
     try {
         const { eventId } = req.params;
+        const { referrerId } = req.body || {};
 
         // Find the event and increment the joinCount (attendees) by 1
         const event = await Event.findByIdAndUpdate(
@@ -91,6 +93,11 @@ export const registerForEvent = async (req, res) => {
 
         if (!event) {
             return res.status(404).json({ message: "Event not found" });
+        }
+
+        // Handle referral points if valid referrer
+        if (referrerId && req.user && referrerId !== req.user.id) {
+            await User.findByIdAndUpdate(referrerId, { $inc: { referrals: 1 } });
         }
 
         res.status(200).json({ message: "Successfully registered!", event });
