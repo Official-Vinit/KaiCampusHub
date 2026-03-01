@@ -15,15 +15,62 @@ export const getEvents = async (req, res) => {
         // Handle the "All Categories" dropdown filter
         if (category && category !== 'All Categories') {
             // Matches the tag arrays in your model
-            query.tags = { $regex: category, $options: 'i' }; 
+            query.tags = { $regex: category, $options: 'i' };
         }
 
-        // Fetch events and sort them by date (upcoming first)
+        // Fetch events and populate club details including memberCount
         const events = await Event.find(query)
-            .populate('club', 'name') // Pulls in the club name if needed
-            .sort({ date: 1 });
-            
-        res.status(200).json(events);
+            .populate('club', 'name memberCount');
+
+        // Calculate priority score for each event and sort
+        const categoryPriority = {
+            'competition': 15,
+            'cultural': 12,
+            'workshop': 10,
+            'seminar': 10,
+            'social': 10,
+            'sports': 10
+        };
+
+        const processedEvents = events.map(event => {
+            // 1. Manual Priority (Weight: 10 per point, 1-10 scale)
+            const p_manual = (event.manualPriority || 5) * 10;
+
+            // 2. Expected Audience (Weight: 0.1 per person)
+            const p_audience = (event.expectedAudienceSize || 0) * 0.1;
+
+            // 3. Club Size (Weight: 0.1 per member)
+            const clubMembers = event.club && event.club.memberCount ? event.club.memberCount : 0;
+            const p_club = clubMembers * 0.1;
+
+            // 4. Category Priority
+            let p_cat = 5; // default category score
+            if (event.tags && event.tags.length > 0) {
+                p_cat = categoryPriority[event.tags[0].toLowerCase()] || 5;
+            }
+
+            // 5. Time and Date (Closer events get higher priority, up to 30 days away)
+            let p_time = 0;
+            if (event.date) {
+                const daysUntil = (new Date(event.date) - new Date()) / (1000 * 3600 * 24);
+                if (daysUntil >= 0 && daysUntil <= 30) {
+                    p_time = (30 - daysUntil) * 2; // Max 60 points for events happening today
+                }
+            }
+
+            // Total Priority Formula
+            const priorityScore = p_manual + p_audience + p_club + p_time + p_cat;
+
+            return {
+                ...event.toObject(),
+                priorityScore
+            };
+        });
+
+        // Sort by priorityScore (descending)
+        processedEvents.sort((a, b) => b.priorityScore - a.priorityScore);
+
+        res.status(200).json(processedEvents);
     } catch (error) {
         res.status(500).json({ message: "Server error fetching events", error: error.message });
     }
@@ -34,7 +81,7 @@ export const getEvents = async (req, res) => {
 export const registerForEvent = async (req, res) => {
     try {
         const { eventId } = req.params;
-        
+
         // Find the event and increment the joinCount (attendees) by 1
         const event = await Event.findByIdAndUpdate(
             eventId,
@@ -56,8 +103,8 @@ export const registerForEvent = async (req, res) => {
 // Create a new event (You'll need this to test your frontend display)
 export const createEvent = async (req, res) => {
     try {
-        const { title, description, date, time, venue, regLink, tags, contact, club } = req.body;
-        
+        const { title, description, date, time, venue, regLink, tags, contact, club, expectedAudienceSize, manualPriority } = req.body;
+
         const newEvent = new Event({
             title,
             description,
@@ -68,6 +115,8 @@ export const createEvent = async (req, res) => {
             tags,
             contact,
             club,
+            expectedAudienceSize: expectedAudienceSize || 0,
+            manualPriority: manualPriority || 5,
             createdBy: req.user.id // This requires your auth middleware to be active!
         });
 

@@ -36,7 +36,11 @@ const EventsPage = () => {
                     date: e.date ? new Date(e.date).toLocaleDateString() : "TBD",
                     time: e.time,
                     location: e.venue,
-                    attendees: e.joinCount
+                    attendees: e.joinCount,
+                    priorityScore: e.priorityScore,
+                    expectedAudienceSize: e.expectedAudienceSize,
+                    manualPriority: e.manualPriority,
+                    clubMembers: e.club && e.club.memberCount ? e.club.memberCount : 0
                 })) : [];
                 setEventsData(formattedEvents);
             } catch (err) {
@@ -108,7 +112,11 @@ const EventsPage = () => {
                     date: e.date ? new Date(e.date).toLocaleDateString() : "TBD",
                     time: e.time,
                     location: e.venue,
-                    attendees: e.joinCount
+                    attendees: e.joinCount,
+                    priorityScore: e.priorityScore,
+                    expectedAudienceSize: e.expectedAudienceSize,
+                    manualPriority: e.manualPriority,
+                    clubMembers: e.club && e.club.memberCount ? e.club.memberCount : 0
                 })) : [];
                 setEventsData(formattedEvents);
             } else {
@@ -128,11 +136,11 @@ const EventsPage = () => {
 
             const matchesCat =
                 selectedCategory === 'All Categories' ||
-                e.category === selectedCategory;
+                e.category.toLowerCase() === selectedCategory.toLowerCase();
 
             return matchesSearch && matchesCat;
         });
-    }, [searchTerm, selectedCategory]);
+    }, [searchTerm, selectedCategory, eventsData]);
 
     return (
         <div className="events-page-container">

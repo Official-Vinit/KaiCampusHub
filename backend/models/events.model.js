@@ -54,6 +54,16 @@ const eventSchema = new mongoose.Schema({
         ref: 'User',
         required: true
     },
+    expectedAudienceSize: {
+        type: Number,
+        default: 0
+    },
+    manualPriority: {
+        type: Number,
+        min: 1,
+        max: 10,
+        default: 5
+    },
     createdAt: {
         type: Date,
         default: Date.now

@@ -14,7 +14,9 @@ const EventFormModal = ({ isOpen, onClose, onSubmit, initialData }) => {
         regLink: '',
         tags: 'workshop', // Default to first enum
         contact: '',
-        club: ''
+        club: '',
+        expectedAudienceSize: '',
+        manualPriority: '5'
     });
 
     const [clubs, setClubs] = useState([]);
@@ -50,7 +52,9 @@ const EventFormModal = ({ isOpen, onClose, onSubmit, initialData }) => {
                     regLink: initialData.regLink || '',
                     tags: initialData.category ? initialData.category.toLowerCase() : 'workshop',
                     contact: initialData.contact || '',
-                    club: initialData.clubId || ''
+                    club: initialData.clubId || '',
+                    expectedAudienceSize: initialData.expectedAudienceSize || '',
+                    manualPriority: initialData.manualPriority || '5'
                 });
             }
         }
@@ -180,6 +184,34 @@ const EventFormModal = ({ isOpen, onClose, onSubmit, initialData }) => {
                             onChange={handleChange}
                             placeholder="https://forms.gle/..."
                         />
+                    </div>
+
+                    <div className="modal-form-group" style={{ display: 'flex', gap: '15px' }}>
+                        <div style={{ flex: 1 }}>
+                            <label>Expected Audience Size</label>
+                            <input
+                                type="number"
+                                name="expectedAudienceSize"
+                                required
+                                min="0"
+                                value={form.expectedAudienceSize}
+                                onChange={handleChange}
+                                placeholder="e.g. 150"
+                            />
+                        </div>
+                        <div style={{ flex: 1 }}>
+                            <label>Manual Priority (1-10)</label>
+                            <input
+                                type="number"
+                                name="manualPriority"
+                                required
+                                min="1"
+                                max="10"
+                                value={form.manualPriority}
+                                onChange={handleChange}
+                                placeholder="1-10"
+                            />
+                        </div>
                     </div>
 
                     <div className="modal-form-group">

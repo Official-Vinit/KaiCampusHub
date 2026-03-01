@@ -27,17 +27,46 @@
 
 .category-badge.career {
     background-color: #34d399;
-    /* green */
 }
 
 .category-badge.academic {
     background-color: #60a5fa;
-    /* blue */
 }
 
 .category-badge.sports {
     background-color: #f87171;
-    /* red */
+}
+
+.category-badge.cultural {
+    background-color: #c084fc;
+}
+
+.category-badge.social {
+    background-color: #fb7185;
+}
+
+.category-badge.workshop {
+    background-color: #fbbf24;
+}
+
+.category-badge.seminar {
+    background-color: #2dd4bf;
+}
+
+.category-badge.competition {
+    background-color: #ef4444;
+}
+
+.category-badge.community {
+    background-color: #a3e635;
+}
+
+.category-badge.entertainment {
+    background-color: #eab308;
+}
+
+.category-badge.general {
+    background-color: #94a3b8;
 }
 
 .date {
@@ -128,4 +157,35 @@
 .event-register-btn:active {
     transform: translateY(0);
     box-shadow: none;
+}
+
+/* ================= PRIORITY STYLES ================= */
+.priority-badge {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    box-shadow: 0 2px 4px rgba(245, 158, 11, 0.3);
+}
+
+.priority-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed #e2e8f0;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.priority-stat {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
 }
