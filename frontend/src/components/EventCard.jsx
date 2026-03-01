@@ -5,7 +5,7 @@ import { Calendar, Clock, MapPin, Users } from 'lucide-react';
 import './EventCard.css';
 import { useNavigate } from "react-router-dom";
 
-const EventCard = ({ event }) => {
+const EventCard = ({ event, onRegister }) => {
     const navigate = useNavigate();
     return (
         <div className="event-card">
@@ -29,12 +29,16 @@ const EventCard = ({ event }) => {
                 <span><Users size={16} /> {event.attendees} attending</span>
             </div>
 
-            {/* route to registration page */}
+            {/* route to registration page or call API directly */}
             <button
                 className="event-register-btn"
-                onClick={() =>
-                    navigate("/register", { state: { eventName: event.title } })
-                }
+                onClick={() => {
+                    if (onRegister) {
+                        onRegister(event.id);
+                    } else {
+                        navigate("/register", { state: { eventName: event.title } });
+                    }
+                }}
             >
                 Register →
             </button>

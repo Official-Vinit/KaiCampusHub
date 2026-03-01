@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import EventCard from '../Components/EventCard';
+import EventCard from '../components/EventCard';
+import EventFormModal from '../components/EventFormModal';
 import './EventsPage.css';
 
 const categories = [
@@ -18,6 +19,7 @@ const EventsPage = () => {
     const [selectedCategory, setSelectedCategory] = useState('All Categories');
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [eventsData, setEventsData] = useState([]);
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
     useEffect(() => {
         const fetchEvents = async () => {
@@ -43,6 +45,80 @@ const EventsPage = () => {
         };
         fetchEvents();
     }, []);
+
+    const handleRegister = async (eventId) => {
+        const token = localStorage.getItem("token");
+        if (!token) {
+            alert("Please login to register for an event.");
+            // Alternatively, could redirect here
+            return;
+        }
+
+        try {
+            const res = await fetch(`http://localhost:5000/api/events/${eventId}/register`, {
+                method: "PUT",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            });
+
+            if (res.ok) {
+                alert("Successfully registered for the event!");
+                setEventsData(prev => prev.map(e => e.id === eventId ? { ...e, attendees: e.attendees + 1 } : e));
+            } else {
+                const data = await res.json();
+                alert(data.message || "Error registering for event.");
+            }
+        } catch (err) {
+            console.error(err);
+            alert("Network error.");
+        }
+    };
+
+    const handleCreateSubmit = async (formData) => {
+        const token = localStorage.getItem("token");
+        if (!token) {
+            alert("Please log in to create an event.");
+            return;
+        }
+
+        try {
+            const res = await fetch(`http://localhost:5000/api/events/create`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify(formData)
+            });
+
+            const data = await res.json();
+            if (res.ok) {
+                alert("Event Created Successfully!");
+                setIsModalOpen(false);
+
+                // Refresh events list
+                const refreshedRes = await fetch('http://localhost:5000/api/events');
+                const refreshedData = await refreshedRes.json();
+                const formattedEvents = Array.isArray(refreshedData) ? refreshedData.map(e => ({
+                    id: e._id,
+                    title: e.title,
+                    description: e.description,
+                    category: e.tags && e.tags.length > 0 ? e.tags[0] : "General",
+                    date: e.date ? new Date(e.date).toLocaleDateString() : "TBD",
+                    time: e.time,
+                    location: e.venue,
+                    attendees: e.joinCount
+                })) : [];
+                setEventsData(formattedEvents);
+            } else {
+                alert(data.message || "Failed to create event.");
+            }
+        } catch (err) {
+            console.error("Error creating event:", err);
+            alert("Failed to submit event request.");
+        }
+    };
 
     const filteredEvents = useMemo(() => {
         return eventsData.filter((e) => {
@@ -104,13 +180,27 @@ const EventsPage = () => {
                         </ul>
                     )}
                 </div>
+
+                <button
+                    className="create-event-btn"
+                    onClick={() => setIsModalOpen(true)}
+                    style={{ marginLeft: 10 }}
+                >
+                    + Create Event
+                </button>
             </div>
 
             <div className="events-grid">
                 {filteredEvents.map((event) => (
-                    <EventCard key={event.id} event={event} />
+                    <EventCard key={event.id} event={event} onRegister={handleRegister} />
                 ))}
             </div>
+
+            <EventFormModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                onSubmit={handleCreateSubmit}
+            />
         </div>
     );
 };
