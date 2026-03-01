@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import {
     Calendar,
     Users,
@@ -22,77 +23,109 @@ const Home = () => {
                 </p>
 
                 <div className="hero-buttons">
-                    <button className="primary-btn">Explore Events →</button>
-                    <button className="secondary-btn">Find Clubs</button>
+                    <Link to="/events" className="primary-btn">
+                        Explore Events →
+                    </Link>
+                    <Link to="/clubs" className="secondary-btn">
+                        Find Clubs
+                    </Link>
                 </div>
             </section>
             {/* QUICK ACCESS */}
-            <section className="quick-access section">
-                <h2>Quick Access</h2>
+            {/* QUICK ACCESS */}
+            <section className="quick-section">
+                <h2 className="section-title">Quick Access</h2>
 
-                <div className="grid-4">
+                <div className="quick-grid">
 
                     <div className="quick-card">
-                        <Calendar size={28} />
+                        <div className="icon-box">
+                            📅
+                        </div>
                         <h3>Events</h3>
                         <p>Browse upcoming campus events</p>
                     </div>
 
                     <div className="quick-card">
-                        <Users size={28} />
+                        <div className="icon-box">
+                            👥
+                        </div>
                         <h3>Clubs</h3>
                         <p>Join student organizations</p>
                     </div>
 
+                    <div className="quick-card">
+                        <div className="icon-box">
+                            📘
+                        </div>
+                        <h3>Resources</h3>
+                        <p>Access academic resources</p>
+                    </div>
 
-
-
+                    <div className="quick-card">
+                        <div className="icon-box">
+                            📰
+                        </div>
+                        <h3>News</h3>
+                        <p>Stay updated with campus news</p>
+                    </div>
 
                 </div>
             </section>
             {/* UPCOMING EVENTS */}
+            {/* UPCOMING EVENTS */}
             <section className="section">
                 <div className="section-header">
                     <h2>Upcoming Events</h2>
-                    <span className="view-all">View All →</span>
+                    <span className="view-all">
+                        View All <span className="arrow">→</span>
+                    </span>
                 </div>
 
-                <div className="grid-3">
+                <div className="events-grid">
                     <div className="event-card">
-                        <span className="badge blue">Career</span>
-                        <span className="date">March 15, 2026</span>
+                        <div className="event-top">
+                            <span className="badge career">Career</span>
+                            <span className="event-date">March 15, 2026</span>
+                        </div>
+
                         <h3>Spring Career Fair</h3>
 
-                        <div className="event-info">
-                            <p><Clock size={16} /> 10:00 AM - 4:00 PM</p>
-                            <p><MapPin size={16} /> Student Center</p>
+                        <div className="event-details">
+                            <p><span>🕒</span> 10:00 AM - 4:00 PM</p>
+                            <p><span>📍</span> Student Center</p>
                         </div>
                     </div>
 
                     <div className="event-card">
-                        <span className="badge blue">Academic</span>
-                        <span className="date">March 8, 2026</span>
+                        <div className="event-top">
+                            <span className="badge academic">Academic</span>
+                            <span className="event-date">March 8, 2026</span>
+                        </div>
+
                         <h3>Guest Speaker: Tech Innovation</h3>
 
-                        <div className="event-info">
-                            <p><Clock size={16} /> 6:00 PM - 8:00 PM</p>
-                            <p><MapPin size={16} /> Auditorium</p>
+                        <div className="event-details">
+                            <p><span>🕒</span> 6:00 PM - 8:00 PM</p>
+                            <p><span>📍</span> Auditorium</p>
                         </div>
                     </div>
 
                     <div className="event-card">
-                        <span className="badge blue">Sports</span>
-                        <span className="date">March 5, 2026</span>
+                        <div className="event-top">
+                            <span className="badge sports">Sports</span>
+                            <span className="event-date">March 5, 2026</span>
+                        </div>
+
                         <h3>Basketball Game vs Rivals</h3>
 
-                        <div className="event-info">
-                            <p><Clock size={16} /> 7:00 PM</p>
-                            <p><MapPin size={16} /> Sports Arena</p>
+                        <div className="event-details">
+                            <p><span>🕒</span> 7:00 PM</p>
+                            <p><span>📍</span> Sports Arena</p>
                         </div>
                     </div>
                 </div>
             </section>
-
             {/* FEATURED CLUBS */}
             <section className="section">
                 <div className="section-header">
