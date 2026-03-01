@@ -135,17 +135,17 @@ const ClubsPage = () => {
             <div className="stats-grid">
                 <div className="stat-card">
                     <p>Total Clubs</p>
-                    <h2>{totalClubs}</h2>
+                    <h2>{stats.totalClubs}</h2>
                 </div>
 
                 <div className="stat-card">
                     <p>Total Members</p>
-                    <h2>{totalMembers}</h2>
+                    <h2>{stats.totalMembers}</h2>
                 </div>
 
                 <div className="stat-card">
                     <p>Categories</p>
-                    <h2>{totalCategories}</h2>
+                    <h2>{stats.totalCategories}</h2>
                 </div>
             </div>
 
@@ -266,6 +266,15 @@ const ClubsPage = () => {
                             <span><Calendar size={14} /> Meets: {selectedClub.meets}</span>
                             <span><Mail size={14} /> {selectedClub.email}</span>
                         </div>
+
+                        {/* Actual Join Action Button within Modal */}
+                        <button
+                            className="join-btn"
+                            style={{ marginTop: 20, width: "100%" }}
+                            onClick={() => handleJoinAction(selectedClub)}
+                        >
+                            Confirm Join
+                        </button>
                     </div>
                 </div>
             )}

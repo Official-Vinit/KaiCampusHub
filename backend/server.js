@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import connectDB from './config.js';
 import userRoutes from './routes/user.route.js';
-import clubRoutes from './routes/event.route.js';
+import clubRoutes from './routes/club.route.js';
 import eventRoutes from './routes/event.route.js';
 import cors from 'cors';
 
@@ -23,7 +23,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use('/api/user', userRoutes);
 app.use('/api/clubs', clubRoutes);
-app.use('/api/events', eventRoutes); 
+app.use('/api/events', eventRoutes);
 
 app.get('/', (req, res) => {
   res.send('Hello World!');

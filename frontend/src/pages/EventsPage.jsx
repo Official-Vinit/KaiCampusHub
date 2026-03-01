@@ -1,6 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import EventCard from '../Components/EventCard';
-import { eventsData } from '../data/events';
 import './EventsPage.css';
 
 const categories = [
@@ -18,6 +17,32 @@ const EventsPage = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedCategory, setSelectedCategory] = useState('All Categories');
     const [dropdownOpen, setDropdownOpen] = useState(false);
+    const [eventsData, setEventsData] = useState([]);
+
+    useEffect(() => {
+        const fetchEvents = async () => {
+            try {
+                const res = await fetch('http://localhost:5000/api/events');
+                const data = await res.json();
+
+                // Map the backend data to match EventCard expectations
+                const formattedEvents = Array.isArray(data) ? data.map(e => ({
+                    id: e._id,
+                    title: e.title,
+                    description: e.description,
+                    category: e.tags && e.tags.length > 0 ? e.tags[0] : "General",
+                    date: e.date ? new Date(e.date).toLocaleDateString() : "TBD",
+                    time: e.time,
+                    location: e.venue,
+                    attendees: e.joinCount
+                })) : [];
+                setEventsData(formattedEvents);
+            } catch (err) {
+                console.error("Error fetching events:", err);
+            }
+        };
+        fetchEvents();
+    }, []);
 
     const filteredEvents = useMemo(() => {
         return eventsData.filter((e) => {

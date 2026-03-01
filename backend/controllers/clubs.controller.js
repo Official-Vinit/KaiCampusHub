@@ -1,4 +1,4 @@
-import Club from '../models/clubs.model.js';
+import Club from '../models/clubs.models.js';
 
 // GET /api/clubs/all
 // "One Touch" — fetch every club with no filters
