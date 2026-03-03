@@ -2,7 +2,6 @@ import Event from '../models/events.model.js';
 import User from '../models/user.model.js';
 
 // GET /api/events
-// Fetch all events (includes logic for the Search Bar and Category Dropdown)
 export const getEvents = async (req, res) => {
     try {
         const { search, category } = req.query;
@@ -78,7 +77,6 @@ export const getEvents = async (req, res) => {
 };
 
 // PUT /api/events/:eventId/register
-// Handle the "Register" button click on the event cards
 export const registerForEvent = async (req, res) => {
     try {
         const { eventId } = req.params;
